@@ -1,0 +1,15 @@
+# Port audit decisions
+
+Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year files hold the comparison; this is what was decided.
+
+- 2015 d2: keep (his rewrite)
+- 2016 d3: keep
+- 2017 d1: keep
+- 2017 d4: keep
+- 2018 d1: keep
+- 2018 d3: keep
+- 2019 d1: keep, switched to .filter inside successors
+- 2020 d1: keep slice version
+- 2020 d3: keep
+- 2021 d1: keep
+- 2022 d2: reverted to his search over Play::ALL (e798564)
