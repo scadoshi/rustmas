@@ -1,5 +1,6 @@
 //! A room listing, its checksum test and its decryption.
 
+use std::collections::HashMap;
 use std::num::ParseIntError;
 use std::str::FromStr;
 
@@ -21,9 +22,6 @@ pub(super) enum InvalidRoom {
     #[error(transparent)]
     ParseInt(#[from] ParseIntError),
 }
-
-/// The letters a room name may hold besides dashes, in order.
-const ALPHABET: &[u8; 26] = b"abcdefghijklmnopqrstuvwxyz";
 
 /// How many letters a checksum holds.
 const CHECKSUM_LEN: usize = 5;
@@ -66,13 +64,14 @@ impl FromStr for Room {
 impl Room {
     /// Whether the checksum is the five commonest letters, ties by letter.
     pub(super) fn is_real(&self) -> bool {
-        let mut letters: Vec<(usize, u8)> = ALPHABET
-            .iter()
-            .map(|letter| {
-                let count = self.encrypted_name.bytes().filter(|b| b == letter).count();
-                (count, *letter)
-            })
-            .filter(|(count, _)| *count > 0)
+        let mut counts: HashMap<u8, usize> = HashMap::new();
+        for letter in self.encrypted_name.bytes().filter(|b| *b != b'-') {
+            let count = counts.entry(letter).or_default();
+            *count = count.saturating_add(1);
+        }
+        let mut letters: Vec<(usize, u8)> = counts
+            .into_iter()
+            .map(|(letter, count)| (count, letter))
             .collect();
         letters.sort_unstable_by(|(c1, l1), (c2, l2)| c2.cmp(c1).then(l1.cmp(l2)));
         letters
@@ -85,32 +84,21 @@ impl Room {
     /// The name with each letter rotated forward by the sector id.
     ///
     /// Dashes become spaces, as the puzzle describes.
+    #[expect(
+        clippy::arithmetic_side_effects,
+        clippy::as_conversions,
+        reason = "the name is a-z, checked when parsed, and the shift is under 26, so every step stays inside a u8"
+    )]
     pub(super) fn decrypted_name(&self) -> String {
-        let shift = self.id % 26;
+        let shift = (self.id % 26) as u8;
         self.encrypted_name
             .bytes()
             .map(|b| match b {
                 b'-' => ' ',
-                _ => char::from(rotated(b, shift)),
+                letter => char::from((letter - b'a' + shift) % 26 + b'a'),
             })
             .collect()
     }
-}
-
-/// `letter` moved `shift` places on through the alphabet, wrapping past `z`.
-///
-/// Anything outside `a-z` comes back unchanged.
-fn rotated(letter: u8, shift: u32) -> u8 {
-    let Some(start) = ALPHABET.iter().position(|l| *l == letter) else {
-        return letter;
-    };
-    ALPHABET
-        .iter()
-        .cycle()
-        .skip(start)
-        .zip(0..=shift)
-        .last()
-        .map_or(letter, |(rotated, _)| *rotated)
 }
 
 #[cfg(test)]

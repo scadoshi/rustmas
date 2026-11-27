@@ -19,3 +19,4 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2024 d6: keep
 - 2015 d4: keep
 - 2015 d5: keep the rewrite (his call: cleaner than the Niceometer), moved to array_windows
+- 2016 d4: keep the split parsing; letter counts back to one HashMap pass; decryption back to his modular formula with an #[expect]
