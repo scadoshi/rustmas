@@ -17,3 +17,5 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2024 d2: keep, is_safe on array_windows in i64 with an #[expect] for the subtraction
 - 2024 d4: keep
 - 2024 d6: keep
+- 2015 d4: keep
+- 2015 d5: keep the rewrite (his call: cleaner than the Niceometer), moved to array_windows

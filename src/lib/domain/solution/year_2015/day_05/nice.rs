@@ -1,13 +1,13 @@
 //! The two rule sets that decide whether a string is nice, working on bytes since every string is ASCII lowercase.
 
 /// Pairs that disqualify a line under the first rules.
-const NAUGHTY: [&[u8]; 4] = [b"ab", b"cd", b"pq", b"xy"];
+const NAUGHTY: [[u8; 2]; 4] = [*b"ab", *b"cd", *b"pq", *b"xy"];
 
 /// Three vowels, a doubled letter, and none of [`NAUGHTY`].
 pub(super) fn is_nice(line: &[u8]) -> bool {
     let vowels = line.iter().filter(|b| b"aeiou".contains(b)).count();
-    let doubled = line.windows(2).any(|w| matches!(w, [a, b] if a == b));
-    let clean = !line.windows(2).any(|w| NAUGHTY.contains(&w));
+    let doubled = line.array_windows().any(|[a, b]| a == b);
+    let clean = !line.array_windows().any(|pair| NAUGHTY.contains(pair));
     vowels >= 3 && doubled && clean
 }
 
@@ -16,7 +16,7 @@ pub(super) fn is_nice(line: &[u8]) -> bool {
 /// Searching only past the pair is what keeps the two pairs from overlapping,
 /// so `aaa` holds one pair rather than two.
 pub(super) fn is_nicer(line: &[u8]) -> bool {
-    let sandwiched = line.windows(3).any(|w| matches!(w, [a, _, c] if a == c));
+    let sandwiched = line.array_windows().any(|[a, _, c]| a == c);
     has_repeated_pair(line) && sandwiched
 }
 
@@ -25,7 +25,9 @@ fn has_repeated_pair(line: &[u8]) -> bool {
     let mut rest = line;
     while let [first, tail @ ..] = rest {
         if let [second, later @ ..] = tail
-            && later.windows(2).any(|other| other == [*first, *second])
+            && later
+                .array_windows()
+                .any(|other| other == &[*first, *second])
         {
             return true;
         }
