@@ -26,3 +26,7 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2018 d2: part one back to a one-pass HashMap count; part two keeps the delete-a-position hashing trick (he owns it now)
 - 2018 d4: keep
 - 2019 d3: keep, part two reads as map and min like part one
+- 2020 d4: keep
+- 2021 d3: keep
+- 2021 d4: keep
+- 2022 d3: reverted to his find/contains string search (bitset measured at ~17µs faster end to end, not worth it); maybe redo the bitset by hand later, see 2d88591
