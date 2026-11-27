@@ -37,8 +37,9 @@ impl Solution for Puzzle {
             .masses
             .iter()
             .flat_map(|&mass| {
-                iter::successors(Some(fuel_for(mass)), |&fuel| Some(fuel_for(fuel)))
-                    .take_while(|&fuel| fuel > 0)
+                iter::successors(Some(fuel_for(mass)), |&fuel| {
+                    Some(fuel_for(fuel)).filter(|&next| next > 0)
+                })
             })
             .sum();
         Ok(Answer::solved(total.to_string()))
