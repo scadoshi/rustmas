@@ -1,7 +1,5 @@
 //! Toboggan Trajectory: count trees hit sliding down a map that repeats to the right, stepping by row and wrapping the column.
 
-use anyhow::Context;
-
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
 use crate::domain::solution::common::cell::Cell;
@@ -49,12 +47,10 @@ impl Solution for Puzzle {
     }
 
     fn part_two(&self) -> anyhow::Result<Answer> {
-        let product = SLOPES.iter().try_fold(1_u64, |product, &(right, down)| {
-            let trees = u64::try_from(self.trees_on_slope(right, down))?;
-            product
-                .checked_mul(trees)
-                .context("the product of the trees passes u64")
-        })?;
+        let product: u64 = SLOPES
+            .iter()
+            .map(|&(right, down)| u64::try_from(self.trees_on_slope(right, down)))
+            .product::<Result<u64, _>>()?;
         Ok(Answer::solved(product.to_string()))
     }
 }

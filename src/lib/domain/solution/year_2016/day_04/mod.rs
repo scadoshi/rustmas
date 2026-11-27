@@ -2,8 +2,6 @@
 
 mod room;
 
-use anyhow::Context;
-
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
 use crate::domain::solution::common::parse;
@@ -24,12 +22,12 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let total = self
+        let total: u32 = self
             .rooms
             .iter()
             .filter(|room| room.is_real())
-            .try_fold(0_u32, |total, room| total.checked_add(room.id))
-            .context("the real room ids add up past u32")?;
+            .map(|room| room.id)
+            .sum();
         Ok(Answer::solved(total.to_string()))
     }
 

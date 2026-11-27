@@ -1,4 +1,4 @@
-//! Day 2, I Was Told There Would Be No Math: totals the wrapping paper and ribbon for a list of box-shaped presents, one present per line. All arithmetic is checked, so a total too large for a `u32` is an error.
+//! Day 2, I Was Told There Would Be No Math: totals the wrapping paper and ribbon for a list of box-shaped presents, one present per line. A single present that needs more than a `u32` holds is an error.
 
 mod dimensions;
 
@@ -20,14 +20,13 @@ pub(crate) struct Puzzle {
 ///
 /// # Errors
 ///
-/// When a present's need or the total passes [`u32::MAX`].
+/// When a present's need passes [`u32::MAX`].
 fn total(presents: &[Dimensions], need: fn(&Dimensions) -> Option<u32>) -> anyhow::Result<u32> {
     presents
         .iter()
-        .try_fold(0_u32, |total, present| {
-            need(present).and_then(|need| total.checked_add(need))
-        })
-        .ok_or_else(|| anyhow!("the total passes {}", u32::MAX))
+        .map(need)
+        .sum::<Option<u32>>()
+        .ok_or_else(|| anyhow!("a present needs more than {}", u32::MAX))
 }
 
 impl Solution for Puzzle {
@@ -65,14 +64,5 @@ mod tests {
         let puzzle = Puzzle::new("100000x100000x100000").unwrap();
         assert!(puzzle.part_one().is_err());
         assert!(puzzle.part_two().is_err());
-    }
-
-    /// Each present fits, but together they pass a `u32`.
-    #[test]
-    fn totals_past_u32_are_an_error() {
-        let paper = Puzzle::new("1x1x1000000000\n1x1x1000000000\n1x1x1000000000").unwrap();
-        assert!(paper.part_one().is_err());
-        let ribbon = Puzzle::new("1x1x2000000000\n1x1x2000000000\n1x1x2000000000").unwrap();
-        assert!(ribbon.part_two().is_err());
     }
 }

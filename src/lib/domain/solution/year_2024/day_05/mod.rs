@@ -56,14 +56,14 @@ impl Solution for Puzzle {
 
 /// The middle page of every update, added up.
 fn sum_of_middles(updates: impl IntoIterator<Item = Update>) -> anyhow::Result<u32> {
-    updates.into_iter().try_fold(0_u32, |total, update| {
-        let middle = update
-            .middle()
-            .ok_or_else(|| anyhow!("an update has no pages"))?;
-        total
-            .checked_add(middle)
-            .ok_or_else(|| anyhow!("the middle pages add up past {}", u32::MAX))
-    })
+    updates
+        .into_iter()
+        .map(|update| {
+            update
+                .middle()
+                .ok_or_else(|| anyhow!("an update has no pages"))
+        })
+        .sum()
 }
 
 #[cfg(test)]

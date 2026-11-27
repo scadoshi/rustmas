@@ -24,11 +24,12 @@ impl Solution for Puzzle {
 
     fn part_one(&self) -> anyhow::Result<Answer> {
         let total = instruction::instructions(&self.memory)
-            .try_fold(0_u64, |total, i| match i {
-                Instruction::Mul(a, b) => total.checked_add(a.checked_mul(b)?),
-                _ => Some(total),
+            .filter_map(|i| match i {
+                Instruction::Mul(a, b) => Some(a.checked_mul(b)),
+                _ => None,
             })
-            .context("the sum of the products passes u64")?;
+            .sum::<Option<u64>>()
+            .context("a product passes u64")?;
         Ok(Answer::solved(total.to_string()))
     }
 

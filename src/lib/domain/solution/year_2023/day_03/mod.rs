@@ -25,13 +25,13 @@ impl Solution for Puzzle {
     /// A number is a part number if any symbol touches it.
     fn part_one(&self) -> anyhow::Result<Answer> {
         let symbols = self.schematic.symbols(schematic::is_symbol);
-        let total = self
+        let total: u32 = self
             .schematic
             .numbers()?
             .iter()
             .filter(|number| symbols.iter().any(|&cell| number.touches(cell)))
-            .try_fold(0_u32, |total, number| total.checked_add(number.value))
-            .context("the part numbers add up past u32")?;
+            .map(|number| number.value)
+            .sum();
         Ok(Answer::solved(total.to_string()))
     }
 

@@ -38,10 +38,9 @@ impl Solution for Puzzle {
     fn part_two(&self) -> anyhow::Result<Answer> {
         let mut values: HashMap<Point, usize> = HashMap::from([(Point::default(), 1)]);
         for point in spiral::spiral().skip(1) {
-            let value = spiral::neighbors(point)
+            let value: usize = spiral::neighbors(point)
                 .filter_map(|neighbor| values.get(&neighbor))
-                .try_fold(0_usize, |total, &value| total.checked_add(value))
-                .context("a square's neighbors add up past usize")?;
+                .sum();
             if value > self.target {
                 return Ok(Answer::solved(value.to_string()));
             }

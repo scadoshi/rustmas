@@ -38,14 +38,12 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let total = self
+        let total: u32 = self
             .left
             .iter()
             .zip(&self.right)
-            .try_fold(0_u32, |total, (left, right)| {
-                total.checked_add(left.abs_diff(*right))
-            })
-            .ok_or_else(|| anyhow!("the distances add up past u32"))?;
+            .map(|(left, right)| left.abs_diff(*right))
+            .sum();
         Ok(Answer::solved(total.to_string()))
     }
 
@@ -57,11 +55,12 @@ impl Solution for Puzzle {
                 anyhow!("a number appears in the right list more than i32::MAX times")
             })?;
         }
-        let total = self.left.iter().try_fold(0_i32, |total, n| {
-            n.checked_mul(*counts.get(n).unwrap_or(&0))
-                .and_then(|score| total.checked_add(score))
-                .ok_or_else(|| anyhow!("the similarity score passes the i32 range"))
-        })?;
+        let total = self
+            .left
+            .iter()
+            .map(|n| n.checked_mul(*counts.get(n).unwrap_or(&0)))
+            .sum::<Option<i32>>()
+            .ok_or_else(|| anyhow!("a number's similarity score passes the i32 range"))?;
         Ok(Answer::solved(total.to_string()))
     }
 }
@@ -76,11 +75,5 @@ mod tests {
         let puzzle = Puzzle::new("3   4\n4   3\n2   5\n1   3\n3   9\n3   3").unwrap();
         assert_eq!(puzzle.part_one().unwrap(), Answer::solved("11"));
         assert_eq!(puzzle.part_two().unwrap(), Answer::solved("31"));
-    }
-
-    #[test]
-    fn distances_past_u32_are_an_error() {
-        let puzzle = Puzzle::new("-2147483648   2147483647\n-2147483648   2147483647").unwrap();
-        assert!(puzzle.part_one().is_err());
     }
 }

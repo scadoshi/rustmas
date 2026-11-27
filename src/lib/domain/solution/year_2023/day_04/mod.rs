@@ -24,11 +24,12 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let total = self.cards.iter().try_fold(0_u32, |total, card| {
-            card.points()
-                .and_then(|points| total.checked_add(points))
-                .ok_or_else(|| anyhow!("the points add up past {}", u32::MAX))
-        })?;
+        let total = self
+            .cards
+            .iter()
+            .map(Card::points)
+            .sum::<Option<u32>>()
+            .ok_or_else(|| anyhow!("a card's points pass {}", u32::MAX))?;
         Ok(Answer::solved(total.to_string()))
     }
 
@@ -36,7 +37,7 @@ impl Solution for Puzzle {
     /// copies win copies too. Counting forward means each card's copies are
     /// settled before it hands any out.
     fn part_two(&self) -> anyhow::Result<Answer> {
-        let too_many = || anyhow!("the copies add up past {}", u32::MAX);
+        let too_many = || anyhow!("a card's copies pass {}", u32::MAX);
         let mut copies = vec![1_u32; self.cards.len()];
         let mut rest = copies.as_mut_slice();
         for card in &self.cards {
@@ -48,10 +49,7 @@ impl Solution for Puzzle {
             }
             rest = later;
         }
-        let total = copies
-            .iter()
-            .try_fold(0_u32, |total, &copy| total.checked_add(copy))
-            .ok_or_else(too_many)?;
+        let total: u32 = copies.iter().sum();
         Ok(Answer::solved(total.to_string()))
     }
 }

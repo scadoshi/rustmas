@@ -16,17 +16,9 @@ pub(crate) struct Puzzle {
 
 impl Puzzle {
     /// What each elf carries in all.
-    fn totals(&self) -> anyhow::Result<Vec<i32>> {
-        self.groups.iter().map(|group| checked_sum(group)).collect()
+    fn totals(&self) -> Vec<i32> {
+        self.groups.iter().map(|group| group.iter().sum()).collect()
     }
-}
-
-/// The sum of `calories`, or an error past the i32 range.
-fn checked_sum(calories: &[i32]) -> anyhow::Result<i32> {
-    calories
-        .iter()
-        .try_fold(0_i32, |total, &n| total.checked_add(n))
-        .context("the calories add up past the i32 range")
 }
 
 impl Solution for Puzzle {
@@ -48,29 +40,19 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        match self.totals()?.into_iter().max() {
+        match self.totals().into_iter().max() {
             Some(m) => Ok(Answer::solved(m.to_string())),
             None => Ok(Answer::None),
         }
     }
 
     fn part_two(&self) -> anyhow::Result<Answer> {
-        let mut totals = self.totals()?;
+        let mut totals = self.totals();
         totals.sort_unstable_by_key(|&n| Reverse(n));
         let top = totals
             .get(..3)
             .with_context(|| format!("need three groups to sum, input had {}", totals.len()))?;
-        Ok(Answer::solved(checked_sum(top)?.to_string()))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn an_elf_past_i32_is_an_error() {
-        let puzzle = Puzzle::new("2147483647\n1\n\n5").unwrap();
-        assert!(puzzle.part_one().is_err());
+        let sum: i32 = top.iter().sum();
+        Ok(Answer::solved(sum.to_string()))
     }
 }

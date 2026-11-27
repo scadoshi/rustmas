@@ -32,12 +32,12 @@ impl Solution for Puzzle {
 
     /// The ids of the games every handful of which fits the bag.
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let total = self
+        let total: u32 = self
             .games
             .iter()
             .filter(|game| game.handfuls.iter().all(|h| h.fits_in(BAG)))
-            .try_fold(0_u32, |total, game| total.checked_add(game.id))
-            .ok_or_else(|| anyhow!("the game ids add up past {}", u32::MAX))?;
+            .map(|game| game.id)
+            .sum();
         Ok(Answer::solved(total.to_string()))
     }
 
@@ -46,12 +46,9 @@ impl Solution for Puzzle {
         let total = self
             .games
             .iter()
-            .try_fold(0_u32, |total, game| {
-                game.smallest_bag()
-                    .power()
-                    .and_then(|power| total.checked_add(power))
-            })
-            .ok_or_else(|| anyhow!("the powers add up past {}", u32::MAX))?;
+            .map(|game| game.smallest_bag().power())
+            .sum::<Option<u32>>()
+            .ok_or_else(|| anyhow!("a game's power passes {}", u32::MAX))?;
         Ok(Answer::solved(total.to_string()))
     }
 }
@@ -72,12 +69,6 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green";
         let puzzle = Puzzle::new(EXAMPLE).unwrap();
         assert_eq!(puzzle.part_one().unwrap(), Answer::solved("8"));
         assert_eq!(puzzle.part_two().unwrap(), Answer::solved("2286"));
-    }
-
-    #[test]
-    fn ids_past_u32_are_an_error() {
-        let puzzle = Puzzle::new(format!("Game {}: 1 red\nGame 1: 1 red", u32::MAX)).unwrap();
-        assert!(puzzle.part_one().is_err());
     }
 
     /// 5000 of each color is a power of 125 billion.

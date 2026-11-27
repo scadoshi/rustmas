@@ -61,11 +61,7 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let floor = self
-            .steps
-            .iter()
-            .try_fold(0_i64, |floor, step| floor.checked_add(step.delta()))
-            .context("the floor passes the i64 range")?;
+        let floor: i64 = self.steps.iter().map(|step| step.delta()).sum();
         Ok(Answer::solved(floor.to_string()))
     }
 

@@ -18,17 +18,14 @@ pub(crate) struct Puzzle {
 impl Puzzle {
     /// Sums `f` over every line, naming the first that yields no number.
     fn solve_with(&self, f: fn(&str) -> Option<u32>) -> anyhow::Result<Answer> {
-        let total: u32 =
-            self.lines
-                .iter()
-                .zip(1_usize..)
-                .try_fold(0_u32, |total, (line, number)| {
-                    let value = f(line)
-                        .with_context(|| format!("line {number} has no numbers: {line:?}"))?;
-                    total
-                        .checked_add(value)
-                        .context("the calibration values add up past u32")
-                })?;
+        let total = self
+            .lines
+            .iter()
+            .zip(1_usize..)
+            .map(|(line, number)| {
+                f(line).with_context(|| format!("line {number} has no numbers: {line:?}"))
+            })
+            .sum::<anyhow::Result<u32>>()?;
         Ok(Answer::solved(total.to_string()))
     }
 }
