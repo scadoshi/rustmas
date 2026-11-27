@@ -34,7 +34,6 @@ impl TryFrom<char> for Play {
 
 impl Play {
     /// Every play, so a search over them covers the rules exactly once.
-    #[cfg(test)]
     const ALL: [Self; 3] = [Self::Rock, Self::Paper, Self::Scissors];
 
     /// Points for throwing this shape: 1, 2 or 3, whatever the outcome.
@@ -62,10 +61,16 @@ impl Play {
     }
 }
 
-/// A second column letter other than `X`, `Y` or `Z` when read as a result.
+/// Why the second column, read as a result, gives no play.
 #[derive(Debug, Error)]
-#[error("expected a result, `x`, `y` or `z`")]
-pub(super) struct InvalidGameResult;
+pub(super) enum InvalidGameResult {
+    /// The letter is not `X`, `Y` or `Z`.
+    #[error("expected a result, `x`, `y` or `z`")]
+    Letter,
+    /// No play ends this way, which the rules in [`Play::against`] rule out.
+    #[error("no play gives that result")]
+    NoPlay,
+}
 
 /// How a round ends for the player. `X` is a loss, `Y` a draw, `Z` a win.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -85,7 +90,7 @@ impl TryFrom<char> for GameResult {
             'x' => Self::Loss,
             'y' => Self::Draw,
             'z' => Self::Win,
-            _ => return Err(InvalidGameResult),
+            _ => return Err(InvalidGameResult::Letter),
         })
     }
 }
@@ -100,17 +105,12 @@ impl GameResult {
         }
     }
 
-    /// The play that ends this way against `other`.
-    ///
-    /// A test checks this against [`Play::against`] for every pairing, so the
-    /// two directions cannot disagree.
-    fn against(self, other: Play) -> Play {
-        match (self, other) {
-            (Self::Draw, play) => play,
-            (Self::Win, Play::Rock) | (Self::Loss, Play::Scissors) => Play::Paper,
-            (Self::Win, Play::Paper) | (Self::Loss, Play::Rock) => Play::Scissors,
-            (Self::Win, Play::Scissors) | (Self::Loss, Play::Paper) => Play::Rock,
-        }
+    /// The play that ends this way against `other`, found by trying every
+    /// play through [`Play::against`].
+    fn against(self, other: Play) -> Option<Play> {
+        Play::ALL
+            .into_iter()
+            .find(|play| play.against(other) == self)
     }
 }
 
@@ -182,13 +182,14 @@ impl RawGame {
     ///
     /// # Errors
     ///
-    /// [`InvalidGameResult`] if the second column is not `X`, `Y` or `Z`.
+    /// [`InvalidGameResult::Letter`] if the second column is not `X`, `Y` or
+    /// `Z`, and [`InvalidGameResult::NoPlay`] if no play gives that result.
     pub(super) fn to_game_by_result(self) -> Result<Game, InvalidGameResult> {
         let result = GameResult::try_from(self.other)?;
-        Ok(Game {
-            player: result.against(self.opponent),
-            result,
-        })
+        let player = result
+            .against(self.opponent)
+            .ok_or(InvalidGameResult::NoPlay)?;
+        Ok(Game { player, result })
     }
 }
 
@@ -238,12 +239,13 @@ mod tests {
         assert_eq!(Play::Rock.against(Play::Rock), GameResult::Draw);
     }
 
-    /// The two directions search the same table, so they have to round trip.
+    /// Every result has a play against every opponent, and it gives that result.
     #[test]
     fn game_result_against_inverts_play_against() {
         for opponent in Play::ALL {
             for result in [GameResult::Loss, GameResult::Draw, GameResult::Win] {
-                assert_eq!(result.against(opponent).against(opponent), result);
+                let play = result.against(opponent).unwrap();
+                assert_eq!(play.against(opponent), result);
             }
         }
     }
