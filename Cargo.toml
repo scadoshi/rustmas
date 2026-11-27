@@ -99,3 +99,7 @@ unused_async = "warn"
 # Logging goes through tracing; a CLI's own output takes an #[expect].
 print_stdout = "warn"
 print_stderr = "warn"
+
+# A puzzle total that overflows panics instead of wrapping into a wrong answer.
+[profile.release]
+overflow-checks = true
