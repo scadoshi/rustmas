@@ -15,3 +15,5 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2022 d2: reverted to his search over Play::ALL (e798564)
 - 2022 d4: keep (own Assignment type, not common RangeExt: inclusive vs half-open)
 - 2024 d2: keep, is_safe on array_windows in i64 with an #[expect] for the subtraction
+- 2024 d4: keep
+- 2024 d6: keep
