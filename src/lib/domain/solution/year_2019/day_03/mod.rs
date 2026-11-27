@@ -2,7 +2,7 @@
 
 mod wire;
 
-use anyhow::{Context, anyhow};
+use anyhow::anyhow;
 
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
@@ -44,13 +44,14 @@ impl Solution for Puzzle {
 
     /// The crossing the two wires reach in the fewest combined steps.
     fn part_two(&self) -> anyhow::Result<Answer> {
-        let mut fewest: Option<usize> = None;
-        for (_, first, second) in self.first.crossings(&self.second) {
-            let steps = first
-                .checked_add(second)
-                .context("the combined steps pass usize")?;
-            fewest = Some(fewest.map_or(steps, |fewest| fewest.min(steps)));
+        match self
+            .first
+            .crossings(&self.second)
+            .map(|(_, first, second)| first.saturating_add(second))
+            .min()
+        {
+            Some(steps) => Ok(Answer::solved(steps.to_string())),
+            None => Ok(Answer::None),
         }
-        Ok(fewest.map_or(Answer::None, |steps| Answer::solved(steps.to_string())))
     }
 }

@@ -24,3 +24,5 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2017 d2: reverted to his shape: min/max with abs_diff, ordered-pair search with checked_rem; checksum helper and zero handling dropped
 - 2017 d3: keep (from_fn spiral, HashMap neighbors)
 - 2018 d2: part one back to a one-pass HashMap count; part two keeps the delete-a-position hashing trick (he owns it now)
+- 2018 d4: keep
+- 2019 d3: keep, part two reads as map and min like part one
