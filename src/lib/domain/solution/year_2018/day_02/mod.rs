@@ -1,6 +1,6 @@
 //! Day 2, Inventory Management System: part one multiplies the count of box ids with a letter exactly twice by the count with a letter exactly three times. Part two drops one position at a time from every id and looks for two ids that then match.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use anyhow::anyhow;
 
@@ -14,14 +14,14 @@ pub(crate) struct Puzzle {
     box_ids: Vec<String>,
 }
 
-/// The letters a box id may hold, in order.
-const ALPHABET: [u8; 26] = *b"abcdefghijklmnopqrstuvwxyz";
-
-/// How many times each lowercase letter appears in `line`.
-///
-/// Index `0` is `a`, `1` is `b`, and so on. Anything outside `a-z` is not counted.
-fn letter_counts(line: &str) -> [usize; 26] {
-    ALPHABET.map(|letter| line.bytes().filter(|b| *b == letter).count())
+/// How many times each letter appears in `line`, counted in one pass.
+fn letter_counts(line: &str) -> HashMap<u8, usize> {
+    let mut counts: HashMap<u8, usize> = HashMap::new();
+    for letter in line.bytes() {
+        let count = counts.entry(letter).or_default();
+        *count = count.saturating_add(1);
+    }
+    counts
 }
 
 impl Solution for Puzzle {
@@ -42,13 +42,19 @@ impl Solution for Puzzle {
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        let counts: Vec<[usize; 26]> = self
+        let counts: Vec<HashMap<u8, usize>> = self
             .box_ids
             .iter()
             .map(|line| letter_counts(line))
             .collect();
-        let doubles = counts.iter().filter(|counts| counts.contains(&2)).count();
-        let triples = counts.iter().filter(|counts| counts.contains(&3)).count();
+        let doubles = counts
+            .iter()
+            .filter(|counts| counts.values().any(|&n| n == 2))
+            .count();
+        let triples = counts
+            .iter()
+            .filter(|counts| counts.values().any(|&n| n == 3))
+            .count();
         let checksum = doubles
             .checked_mul(triples)
             .ok_or_else(|| anyhow!("the checksum passes usize"))?;
