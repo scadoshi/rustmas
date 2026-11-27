@@ -20,17 +20,16 @@ impl FromStr for Report {
 
 /// Safe when every step is 1 to 3 in the same direction.
 ///
-/// Steps are taken in [`i64`], where the gap between two [`i32`] levels
-/// always fits.
+/// A step too large for an [`i32`] counts as unsafe.
 fn is_safe(levels: &[i32]) -> bool {
-    let mut steps = levels
-        .iter()
-        .zip(levels.iter().skip(1))
-        .map(|(&from, &to)| i64::from(to).checked_sub(i64::from(from)));
-    steps
-        .clone()
-        .all(|s| s.is_some_and(|s| (1..=3).contains(&s)))
-        || steps.all(|s| s.is_some_and(|s| (-3..=-1).contains(&s)))
+    let steps = || {
+        levels.windows(2).map(|pair| match pair {
+            [from, to] => to.checked_sub(*from),
+            _ => None,
+        })
+    };
+    steps().all(|step| step.is_some_and(|step| (1..=3).contains(&step)))
+        || steps().all(|step| step.is_some_and(|step| (-3..=-1).contains(&step)))
 }
 
 impl Report {
