@@ -72,16 +72,19 @@ impl Seeds {
     ///
     /// [`InvalidSeedRanges::OddCount`] when the seeds do not pair up, and [`InvalidSeedRanges::PastU64`] when a range ends past [`u64::MAX`].
     pub(super) fn to_ranges(&self) -> Result<Vec<Range<u64>>, InvalidSeedRanges> {
-        self.chunks(2).try_fold(Vec::new(), |mut ranges, chunk| {
-            let &[start, len] = chunk else {
-                return Err(InvalidSeedRanges::OddCount);
-            };
-            let end = start
-                .checked_add(len)
-                .ok_or(InvalidSeedRanges::PastU64 { start, len })?;
-            ranges.push(start..end);
-            Ok(ranges)
-        })
+        let (pairs, leftover) = self.as_chunks::<2>();
+        if !leftover.is_empty() {
+            return Err(InvalidSeedRanges::OddCount);
+        }
+        pairs
+            .iter()
+            .map(|&[start, len]| {
+                let end = start
+                    .checked_add(len)
+                    .ok_or(InvalidSeedRanges::PastU64 { start, len })?;
+                Ok(start..end)
+            })
+            .collect()
     }
 }
 

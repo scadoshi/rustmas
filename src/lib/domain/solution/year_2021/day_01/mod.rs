@@ -22,8 +22,8 @@ impl Solution for Puzzle {
     fn part_one(&self) -> anyhow::Result<Answer> {
         Ok(Answer::solved(
             self.nums
-                .windows(2)
-                .filter(|w| matches!(w, [a, b] if a < b))
+                .array_windows()
+                .filter(|[a, b]| a < b)
                 .count()
                 .to_string(),
         ))
@@ -32,8 +32,8 @@ impl Solution for Puzzle {
     fn part_two(&self) -> anyhow::Result<Answer> {
         Ok(Answer::solved(
             self.nums
-                .windows(4)
-                .filter(|w| matches!(w, [a, _, _, d] if a < d))
+                .array_windows()
+                .filter(|[a, _, _, d]| a < d)
                 .count()
                 .to_string(),
         ))
