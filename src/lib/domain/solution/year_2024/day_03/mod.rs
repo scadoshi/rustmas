@@ -35,18 +35,21 @@ impl Solution for Puzzle {
 
     /// `don't()` switches the multiplications off until the next `do()`.
     fn part_two(&self) -> anyhow::Result<Answer> {
-        let (total, _) = instruction::instructions(&self.memory)
-            .try_fold((0_u64, true), |(total, enabled), i| {
-                Some(match i {
-                    Instruction::Mul(a, b) if enabled => {
-                        (total.checked_add(a.checked_mul(b)?)?, enabled)
-                    }
-                    Instruction::Mul(..) => (total, enabled),
-                    Instruction::Do => (total, true),
-                    Instruction::Dont => (total, false),
-                })
-            })
-            .context("the sum of the products passes u64")?;
+        let mut total: u64 = 0;
+        let mut enabled = true;
+        for instruction in instruction::instructions(&self.memory) {
+            match instruction {
+                Instruction::Mul(a, b) if enabled => {
+                    total = a
+                        .checked_mul(b)
+                        .and_then(|product| total.checked_add(product))
+                        .context("the sum of the products passes u64")?;
+                }
+                Instruction::Mul(..) => {}
+                Instruction::Do => enabled = true,
+                Instruction::Dont => enabled = false,
+            }
+        }
         Ok(Answer::solved(total.to_string()))
     }
 }
