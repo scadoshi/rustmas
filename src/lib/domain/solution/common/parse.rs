@@ -26,7 +26,6 @@ where
         .filter(|(_, line)| !line.is_empty())
         .map(|(number, line)| {
             line.parse()
-                .map_err(anyhow::Error::from)
                 .with_context(|| format!("failed to parse line {number}"))
         })
         .collect()
@@ -53,7 +52,6 @@ where
         .map(|(number, block)| {
             block
                 .parse()
-                .map_err(anyhow::Error::from)
                 .with_context(|| format!("failed to parse block {number}"))
         })
         .collect()
