@@ -2,8 +2,6 @@
 
 mod schematic;
 
-use anyhow::Context;
-
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
 use crate::domain::solution::year_2023::day_03::schematic::Schematic;
@@ -38,20 +36,22 @@ impl Solution for Puzzle {
     /// A `*` touching exactly two numbers is a gear; its ratio is their product.
     fn part_two(&self) -> anyhow::Result<Answer> {
         let numbers = self.schematic.numbers()?;
-        let mut total: u64 = 0;
-        for star in self.schematic.symbols(|c| c == '*') {
-            let touching: Vec<u64> = numbers
-                .iter()
-                .filter(|number| number.touches(star))
-                .map(|number| u64::from(number.value))
-                .collect();
-            if let [a, b] = touching.as_slice() {
-                total = a
-                    .checked_mul(*b)
-                    .and_then(|ratio| total.checked_add(ratio))
-                    .context("the sum of the gear ratios passes u64")?;
-            }
-        }
+        let total: u64 = self
+            .schematic
+            .symbols(|c| c == '*')
+            .into_iter()
+            .filter_map(|star| {
+                let touching: Vec<u64> = numbers
+                    .iter()
+                    .filter(|number| number.touches(star))
+                    .map(|number| u64::from(number.value))
+                    .collect();
+                match touching.as_slice() {
+                    [a, b] => Some(a.saturating_mul(*b)),
+                    _ => None,
+                }
+            })
+            .sum();
         Ok(Answer::solved(total.to_string()))
     }
 }

@@ -30,3 +30,5 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2021 d3: keep
 - 2021 d4: keep
 - 2022 d3: reverted to his find/contains string search (bitset measured at ~17µs faster end to end, not worth it); maybe redo the bitset by hand later, see 2d88591
+- 2023 d2: keep
+- 2023 d3: keep, part two reads as filter_map and sum
