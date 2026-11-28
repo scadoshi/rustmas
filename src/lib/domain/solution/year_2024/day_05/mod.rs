@@ -48,8 +48,7 @@ impl Solution for Puzzle {
             .updates
             .iter()
             .filter(|u| !self.rules.is_ordered(u))
-            .map(|u| self.rules.reordered(u))
-            .collect::<Result<Vec<_>, _>>()?;
+            .map(|u| self.rules.reordered(u));
         Ok(Answer::solved(sum_of_middles(reordered)?.to_string()))
     }
 }
@@ -107,10 +106,7 @@ mod tests {
         assert_eq!(puzzle.part_one().unwrap().to_string(), "143");
         assert_eq!(puzzle.part_two().unwrap().to_string(), "123");
         assert_eq!(
-            puzzle
-                .rules
-                .reordered(&"75,97,47,61,53".parse().unwrap())
-                .unwrap(),
+            puzzle.rules.reordered(&"75,97,47,61,53".parse().unwrap()),
             "97,75,47,61,53".parse().unwrap()
         );
     }
