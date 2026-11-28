@@ -38,7 +38,7 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 
 ## Finishing the port
 
-Order: lowest day number first across every year. 2019 is left alone past what is already here (days 1 and 3): the Intcode days chain together, so the year gets done in one run of its own.
+Order: lowest day number first across every year. 2019 is left alone past what is already here (days 1 and 3). Scotty does the rest of the year by hand, in order, since the Intcode days (2, 5, 7, 9 and on) build one machine together.
 
 - 2025 d2: ported
 - 2025 d3 onward: by hand. No AI-written solution code; hints and review only.
