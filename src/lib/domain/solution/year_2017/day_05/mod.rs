@@ -1,27 +1,30 @@
+mod maze;
+
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
+use crate::domain::solution::common::parse::lines;
 
 #[derive(Debug)]
-pub struct Puzzle {
-    input: Vec<i32>,
+pub(crate) struct Puzzle {
+    maze: Vec<i32>,
 }
 
 impl Solution for Puzzle {
     fn new(input: impl AsRef<str>) -> anyhow::Result<Self> {
         Ok(Self {
-            input: input
-                .as_ref()
-                .lines()
-                .map(|s| s.parse())
-                .collect::<Result<Vec<_>, _>>()?,
+            maze: lines(input.as_ref())?,
         })
     }
 
     fn part_one(&self) -> anyhow::Result<Answer> {
-        Ok(Answer::Unwritten)
+        Ok(Answer::solved(
+            maze::escape(self.maze.as_slice(), |_| 1)?.to_string(),
+        ))
     }
 
     fn part_two(&self) -> anyhow::Result<Answer> {
-        Ok(Answer::Unwritten)
+        Ok(Answer::solved(
+            maze::escape(self.maze.as_slice(), |j| if j > 2 { -1 } else { 1 })?.to_string(),
+        ))
     }
 }
