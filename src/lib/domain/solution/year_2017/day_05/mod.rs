@@ -6,7 +6,7 @@ mod maze;
 
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
-use crate::domain::solution::common::parse::lines;
+use crate::domain::solution::common::parse;
 
 /// The list of jump offsets.
 #[derive(Debug)]
@@ -18,7 +18,7 @@ pub(crate) struct Puzzle {
 impl Solution for Puzzle {
     fn new(input: impl AsRef<str>) -> anyhow::Result<Self> {
         Ok(Self {
-            maze: lines(input.as_ref())?,
+            maze: parse::lines(input.as_ref())?,
         })
     }
 
