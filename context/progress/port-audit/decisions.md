@@ -41,3 +41,4 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 Order: lowest day number first across every year. 2019 is left alone past what is already here (days 1 and 3): the Intcode days chain together, so the year gets done in one run of its own.
 
 - 2025 d2: ported
+- 2025 d3 onward: by hand. No AI-written solution code; hints and review only.
