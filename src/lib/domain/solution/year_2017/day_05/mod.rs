@@ -1,11 +1,17 @@
+//! Day 5, A Maze of Twisty Trampolines: counts the jumps it takes to leave a list of
+//! offsets, where each jump changes the offset it left. Part one always adds one to
+//! it; part two subtracts one from an offset of three or more instead.
+
 mod maze;
 
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;
 use crate::domain::solution::common::parse::lines;
 
+/// The list of jump offsets.
 #[derive(Debug)]
 pub(crate) struct Puzzle {
+    /// One offset per non-blank line, in input order.
     maze: Vec<i32>,
 }
 
