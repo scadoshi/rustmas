@@ -35,3 +35,9 @@ Each ported day checked against its rusty-aoc original, 2026-11-27. The per-year
 - 2023 d4: keep (count copies, don't simulate)
 - 2024 d3: keep the strip_prefix scanner (no regex dependency, his call); part two is a for loop with an enabled flag
 - 2024 d5: keep Rules/order comparator and is_ordered; reordered back to sort_by(order), accepting a panic on non-total rules (his call); Unrelated/Cycle errors dropped
+
+## Finishing the port
+
+Order: lowest day number first across every year. 2019 is left alone past what is already here (days 1 and 3): the Intcode days chain together, so the year gets done in one run of its own.
+
+- 2025 d2: ported
