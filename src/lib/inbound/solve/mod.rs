@@ -63,6 +63,7 @@ fn solver_for(year: i32, day: i32) -> Option<Solver> {
         (2022, 2) => solve::run_day::<year_2022::day_02::Puzzle>,
         (2022, 3) => solve::run_day::<year_2022::day_03::Puzzle>,
         (2022, 4) => solve::run_day::<year_2022::day_04::Puzzle>,
+        (2022, 5) => solve::run_day::<year_2022::day_05::Puzzle>,
         (2023, 1) => solve::run_day::<year_2023::day_01::Puzzle>,
         (2023, 2) => solve::run_day::<year_2023::day_02::Puzzle>,
         (2023, 3) => solve::run_day::<year_2023::day_03::Puzzle>,
