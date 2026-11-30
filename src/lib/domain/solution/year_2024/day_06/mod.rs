@@ -1,4 +1,6 @@
-//! Day 6: Guard Gallivant. The guard walks until she leaves the map or repeats a cell and heading. Part two puts one obstacle on each cell of her path in turn and counts the placements that trap her in a loop.
+//! Guard Gallivant: count the cells the guard walks before leaving the map, then the obstacle placements that trap her in a loop.
+//!
+//! A loop is a repeated cell and heading. Part two puts one obstacle on each cell of her path in turn.
 
 mod patrol;
 

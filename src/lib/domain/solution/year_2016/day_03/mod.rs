@@ -1,4 +1,4 @@
-//! Day 3, Squares With Three Sides: counts the side triples that can form a triangle. Part one reads each row as a triangle; part two reads down the columns, three rows at a time.
+//! Squares With Three Sides: count the side triples that can form a triangle, reading across the rows and then down the columns three rows at a time.
 
 mod triangle;
 

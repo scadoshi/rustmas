@@ -1,4 +1,6 @@
-//! Day 2, Bathroom Security: each line of moves walks a finger around a keypad, and the button it ends on is the next character of the code. Part one uses the 3x3 keypad, which clamps at its edges; part two uses the diamond keypad, where a move onto a blank is ignored. Each line starts where the last one stopped.
+//! Bathroom Security: walk a finger around a keypad line by line to read the code, first on a 3x3 keypad and then on a diamond.
+//!
+//! The 3x3 keypad clamps at its edges; on the diamond, a move onto a blank is ignored. Each line starts where the last one stopped.
 
 use crate::domain::solution::Solution;
 use crate::domain::solution::answer::Answer;

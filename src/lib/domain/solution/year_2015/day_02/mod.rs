@@ -1,4 +1,6 @@
-//! Day 2, I Was Told There Would Be No Math: totals the wrapping paper and ribbon for a list of box-shaped presents, one present per line. A single present that needs more than a `u32` holds is an error.
+//! I Was Told There Would Be No Math: total the wrapping paper and ribbon for a list of box-shaped presents.
+//!
+//! A single present that needs more than a `u32` holds is an error.
 
 mod dimensions;
 

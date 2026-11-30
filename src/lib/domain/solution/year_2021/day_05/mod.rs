@@ -1,5 +1,6 @@
-//! Day 5, Hydrothermal Venture: counts the cells where two or more vent lines
-//! overlap. Part one draws only the straight lines; part two adds the diagonals.
+//! Hydrothermal Venture: count the cells where two or more vent lines overlap, first with straight lines only and then with diagonals too.
+//!
+//! The straight-line grid is built once and cached; part two clones it and adds the diagonals.
 
 mod cell_range;
 mod floor;

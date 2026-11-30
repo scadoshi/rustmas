@@ -1,4 +1,6 @@
-//! Day 4: Scratchcards. Part one scores each card on how many of its numbers win. Part two has each card win copies of the cards after it and counts every copy in one forward pass.
+//! Scratchcards: score each card on how many of its numbers win, then count every card once each card wins copies of the cards after it.
+//!
+//! Part two counts the copies in one forward pass.
 
 mod card;
 

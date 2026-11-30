@@ -1,4 +1,6 @@
-//! Day 5, Doesn't He Have Intern-Elves For This?: counts which strings are nice under two different rule sets, one string per line. The rules live in [`nice`].
+//! Doesn't He Have Intern-Elves For This?: count the nice strings under two different rule sets.
+//!
+//! The rules live in [`nice`].
 
 mod nice;
 

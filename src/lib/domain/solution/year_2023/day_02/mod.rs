@@ -1,4 +1,4 @@
-//! Day 2: Cube Conundrum. Part one adds up the ids of the games that fit a bag of 12 red, 13 green and 14 blue cubes. Part two finds each game's smallest possible bag and adds up the products of its counts.
+//! Cube Conundrum: sum the ids of the games that fit a bag of 12 red, 13 green and 14 blue cubes, then the products of each game's smallest possible bag.
 
 mod game;
 

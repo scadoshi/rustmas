@@ -1,4 +1,6 @@
-//! Day 3, No Matter How You Slice It: elves claim rectangles of one sheet of fabric. Counting how many claims cover each square inch answers both parts: the inches claimed more than once, and the one claim nothing overlaps.
+//! No Matter How You Slice It: count the square inches of fabric claimed more than once, then find the one claim nothing overlaps.
+//!
+//! Both parts read off one count of how many claims cover each square inch.
 
 mod claim;
 

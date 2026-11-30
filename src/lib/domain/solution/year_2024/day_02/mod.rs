@@ -1,4 +1,6 @@
-//! Day 2: Red-Nosed Reports. A report is safe when its levels step by 1 to 3, all up or all down. Part two also accepts a report that turns safe with one level removed, trying each removal in turn.
+//! Red-Nosed Reports: count the reports whose levels step by 1 to 3, all up or all down, then those that turn safe with one level removed.
+//!
+//! Part two tries each removal in turn.
 
 mod report;
 

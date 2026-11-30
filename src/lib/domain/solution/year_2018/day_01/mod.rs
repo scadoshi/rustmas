@@ -1,4 +1,6 @@
-//! Day 1, Chronal Calibration: sums a list of frequency changes, then loops over them to find the first frequency reached twice. Before looping, [`Puzzle::ever_repeats`] checks whether a repeat exists at all, so an input with none answers instead of spinning forever.
+//! Chronal Calibration: sum a list of frequency changes, then loop over them to find the first frequency reached twice.
+//!
+//! Before looping, [`Puzzle::ever_repeats`] checks whether a repeat exists at all, so an input with none answers instead of spinning forever.
 
 use std::collections::HashSet;
 

@@ -1,4 +1,6 @@
-//! Day 4, Repose Record: a shuffled log of guards starting shifts, falling asleep and waking up. The log is sorted by timestamp, tallied into how often each guard sleeps through each minute after midnight, and both parts read their answer off that tally.
+//! Repose Record: find the guard who sleeps most and their sleepiest minute, then the guard most often asleep on any one minute.
+//!
+//! The shuffled log is sorted by timestamp and tallied into how often each guard sleeps through each minute after midnight; both parts read their answer off that tally.
 
 mod record;
 

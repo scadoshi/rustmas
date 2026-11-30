@@ -1,4 +1,6 @@
-//! Day 3: Gear Ratios. A number touching any symbol, diagonals included, is a part number. A `*` touching exactly two numbers is a gear. Both parts check each number against the symbol cells.
+//! Gear Ratios: sum the numbers touching any symbol, then the ratios of every `*` touching exactly two numbers.
+//!
+//! Diagonals count as touching. Both parts check each number against the symbol cells.
 
 mod schematic;
 

@@ -1,4 +1,6 @@
-//! Day 5: If You Give A Seed A Fertilizer. Seeds pass through a chain of maps to reach a location. Part one maps each seed. Part two maps whole seed ranges, splitting them where mappings begin and end instead of walking every seed.
+//! If You Give A Seed A Fertilizer: pass each seed through a chain of maps to the lowest location, then do the same for whole seed ranges.
+//!
+//! Part two splits ranges where mappings begin and end instead of walking every seed.
 
 mod almanac;
 mod range;

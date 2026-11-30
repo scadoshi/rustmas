@@ -1,4 +1,4 @@
-//! Day 2, Gift Shop: sums the invalid product ids in each range. Part one calls an id invalid when its digits are one sequence written twice; part two when they are any sequence repeated two or more times.
+//! Gift Shop: sum the invalid product ids in each range, first those that are one sequence written twice and then any sequence repeated two or more times.
 
 use std::ops::RangeInclusive;
 

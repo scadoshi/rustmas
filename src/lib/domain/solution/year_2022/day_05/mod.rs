@@ -1,6 +1,6 @@
-//! Day 5, Supply Stacks: runs a list of crane moves over stacks of crates and
-//! reads the top crate of each stack. Part one's crane moves crates one at a time,
-//! reversing them; part two's moves them all at once, keeping their order.
+//! Supply Stacks: run crane moves over stacks of crates and read the top of each stack, moving crates one at a time and then all at once.
+//!
+//! Moving one at a time reverses the moved crates; all at once keeps their order.
 
 mod input;
 mod instruction;

@@ -1,4 +1,6 @@
-//! Day 1: Trebuchet?! Each line's calibration value is its first and last digit as a two-digit number. Part two also reads spelled-out digits, scanning from every position so overlapping words like `eightwo` both count.
+//! Trebuchet?!: sum each line's first and last digit as a two-digit number, then again with spelled-out digits.
+//!
+//! Spelled-out digits are scanned from every position, so overlapping words like `eightwo` both count.
 
 mod calibration;
 

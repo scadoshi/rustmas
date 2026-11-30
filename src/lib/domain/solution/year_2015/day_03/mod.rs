@@ -1,4 +1,6 @@
-//! Day 3, Perfectly Spherical Houses in a Vacuum: counts the distinct houses Santa visits on an infinite grid, one house per arrow. Part two splits the arrows between Santa and Robo-Santa, alternating, and counts the houses either one reaches; the starting house always counts.
+//! Perfectly Spherical Houses in a Vacuum: count the distinct houses Santa visits on an infinite grid, then the houses Santa and Robo-Santa reach taking turns.
+//!
+//! The starting house always counts.
 
 use std::collections::HashSet;
 

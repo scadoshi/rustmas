@@ -1,4 +1,6 @@
-//! Day 1, No Time for a Taxicab: follows turn-and-walk instructions on a city grid and reports the Manhattan distance from the start. Part one walks whole legs at once; part two steps one block at a time to find the first block visited twice.
+//! No Time for a Taxicab: follow turn-and-walk instructions on a city grid and report the Manhattan distance to the end, then to the first block visited twice.
+//!
+//! Part one walks whole legs at once; part two steps one block at a time.
 
 mod instruction;
 mod pose;

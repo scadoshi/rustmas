@@ -1,3 +1,7 @@
+//! Binary Boarding: decode each boarding pass into a seat ID and take the highest, then find the one missing seat between taken ones.
+//!
+//! Each letter halves the range of rows or columns left. The missing seat is the gap between the sum of the IDs and the sum of every ID from lowest to highest.
+
 mod boarding;
 mod direction;
 

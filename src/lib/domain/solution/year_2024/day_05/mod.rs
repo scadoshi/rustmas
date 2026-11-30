@@ -1,4 +1,6 @@
-//! Day 5: Print Queue. The ordering rules are kept as a set of page pairs. Part one keeps the updates no rule contradicts; part two sorts the others by how many of their own pages must come before each page.
+//! Print Queue: keep the updates no ordering rule contradicts, then sort the others into order.
+//!
+//! The rules are kept as a set of page pairs. Part two sorts by how many of the update's own pages must come before each page.
 
 mod rules;
 mod update;

@@ -1,4 +1,6 @@
-//! Day 3, Crossed Wires: two wires run across a grid from a shared origin. Each wire is walked into a map of every point it touches, and the points both maps hold are the crossings both parts choose from.
+//! Crossed Wires: find the crossing of two wires nearest the shared origin, by Manhattan distance and then by combined steps.
+//!
+//! Each wire is walked into a map of every point it touches, and the points both maps hold are the crossings.
 
 mod wire;
 

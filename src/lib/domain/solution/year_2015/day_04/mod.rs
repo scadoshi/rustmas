@@ -1,4 +1,6 @@
-//! Day 4, The Ideal Stocking Stuffer: mines coins by finding the lowest number that, appended to the secret key, gives an MD5 hash whose hex starts with five zeros, then six. It counts up from zero; there is no shortcut.
+//! The Ideal Stocking Stuffer: find the lowest number that, appended to the secret key, gives an MD5 hash whose hex starts with five zeros, then six.
+//!
+//! It counts up from zero; there is no shortcut.
 
 mod hashing;
 

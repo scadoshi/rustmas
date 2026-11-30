@@ -1,4 +1,6 @@
-//! Day 5, How About a Nice Game of Chess?: builds a door's eight-character password from MD5 hashes of the door id plus a counter, keeping only hashes whose hex starts with five zeros. The hashing lives in [`hashing`].
+//! How About a Nice Game of Chess?: build a door's eight-character password from MD5 hashes of the door id plus a counter.
+//!
+//! Only hashes whose hex starts with five zeros count. The hashing lives in [`hashing`].
 
 mod hashing;
 

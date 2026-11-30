@@ -1,4 +1,6 @@
-//! Day 3: Mull It Over. A scanner walks the corrupted memory and picks out `mul(a,b)`, `do()` and `don't()`. Part one adds up every product; part two only those switched on.
+//! Mull It Over: add up every `mul(a,b)` in the corrupted memory, then only those switched on by `do()` and `don't()`.
+//!
+//! A scanner walks the memory and picks out the three instructions.
 
 mod instruction;
 

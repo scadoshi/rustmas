@@ -1,4 +1,6 @@
-//! Day 3, Spiral Memory: squares are numbered outward in a spiral from 1 at the center. Part one finds the Manhattan distance from a square back to the center; part two fills the spiral with running sums of neighbors and reports the first value past the input.
+//! Spiral Memory: find a square's Manhattan distance from the center of a numbered spiral, then the first running sum of neighbors past the input.
+//!
+//! Squares are numbered outward from 1 at the center.
 
 mod spiral;
 

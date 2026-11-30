@@ -1,4 +1,6 @@
-//! Day 1: Historian Hysteria. Both lists are sorted when parsed. Part one pairs them smallest with smallest and adds up the gaps; part two counts each number in the right list and scores the left list against those counts.
+//! Historian Hysteria: pair two lists smallest with smallest and add up the gaps, then score the left list by how often each number appears in the right.
+//!
+//! Both lists are sorted when parsed.
 
 use std::collections::HashMap;
 

@@ -1,4 +1,6 @@
-//! Day 1, The Tyranny of the Rocket Equation: totals the fuel each module needs by mass. Part two adds fuel for the fuel, repeating [`fuel_for`] until it gives zero.
+//! The Tyranny of the Rocket Equation: total the fuel each module needs by mass, then add fuel for the fuel.
+//!
+//! Part two repeats [`fuel_for`] until it gives zero.
 
 use std::iter;
 

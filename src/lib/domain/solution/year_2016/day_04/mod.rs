@@ -1,4 +1,6 @@
-//! Day 4, Security Through Obscurity: each line is an encrypted room name, a sector id and a checksum. Part one sums the ids of rooms whose checksum is right; part two decrypts the names with a shift cipher and finds the one about the North Pole.
+//! Security Through Obscurity: sum the sector ids of the real rooms, then decrypt the names to find the one about the North Pole.
+//!
+//! Each line is an encrypted name, a sector id and a checksum; a room is real when its checksum is right. Names decrypt with a shift cipher.
 
 mod room;
 

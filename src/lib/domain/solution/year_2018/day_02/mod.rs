@@ -1,4 +1,6 @@
-//! Day 2, Inventory Management System: part one multiplies the count of box ids with a letter exactly twice by the count with a letter exactly three times. Part two drops one position at a time from every id and looks for two ids that then match.
+//! Inventory Management System: multiply the count of box ids with some letter exactly twice by those with some letter exactly three times, then find the two ids that differ by one letter.
+//!
+//! Part two drops one position at a time from every id and looks for two ids that then match.
 
 use std::collections::{HashMap, HashSet};
 

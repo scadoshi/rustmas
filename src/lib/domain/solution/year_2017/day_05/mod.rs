@@ -1,6 +1,6 @@
-//! Day 5, A Maze of Twisty Trampolines: counts the jumps it takes to leave a list of
-//! offsets, where each jump changes the offset it left. Part one always adds one to
-//! it; part two subtracts one from an offset of three or more instead.
+//! A Maze of Twisty Trampolines: count the jumps it takes to leave a list of offsets, where each jump changes the offset it left.
+//!
+//! Part one always adds one to that offset; part two subtracts one from an offset of three or more instead.
 
 mod maze;
 

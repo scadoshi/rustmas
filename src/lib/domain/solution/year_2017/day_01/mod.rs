@@ -1,4 +1,6 @@
-//! Day 1, Inverse Captcha: sums the digits of a circular list that match the digit some fixed step ahead. Part one looks one ahead, part two halfway around; both share [`Puzzle::matching`].
+//! Inverse Captcha: sum the digits of a circular list that match the digit one ahead, then the digit halfway around.
+//!
+//! Both parts share [`Puzzle::matching`].
 
 use anyhow::Context;
 

@@ -1,4 +1,6 @@
-//! Day 4, High-Entropy Passphrases: counts the passphrases with no repeated word. Part two also rejects anagrams by comparing each word's sorted letters instead of the word.
+//! High-Entropy Passphrases: count the passphrases with no repeated word, then those with no two words that are anagrams.
+//!
+//! Anagrams are caught by comparing each word's sorted letters.
 
 mod passphrase;
 

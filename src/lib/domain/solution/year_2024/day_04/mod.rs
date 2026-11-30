@@ -1,4 +1,4 @@
-//! Day 4: Ceres Search. Part one counts XMAS in all eight directions from every cell. Part two counts each A at the center of two crossing MAS.
+//! Ceres Search: count XMAS in all eight directions from every cell, then each A at the center of two crossing MAS.
 
 mod word_search;
 

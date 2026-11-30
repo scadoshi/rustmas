@@ -1,4 +1,6 @@
-//! Day 1, Not Quite Lisp: Santa climbs and descends floors by parentheses. Each character becomes a [`Step`] worth plus or minus one floor, summed for part one and walked until the basement for part two.
+//! Not Quite Lisp: follow Santa up and down floors by parentheses, summing the steps and then finding the first step into the basement.
+//!
+//! Each character becomes a [`Step`] worth plus or minus one floor.
 
 use anyhow::Context;
 use thiserror::Error;
