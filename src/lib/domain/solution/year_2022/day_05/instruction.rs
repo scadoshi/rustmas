@@ -1,36 +1,52 @@
+//! One crane move: `move N from A to B`.
+
 use std::num::ParseIntError;
 use std::str::FromStr;
 
 use thiserror::Error;
 
+/// A line that isn't `move N from A to B` with non-negative numbers and stacks from 1.
 #[derive(Debug, Error, PartialEq)]
 pub(super) enum ParseInstructionError {
+    /// A number that won't parse as a `usize`.
     #[error(transparent)]
     ParseInt(#[from] ParseIntError),
+    /// A missing or misspelled `move`, `from` or `to`.
     #[error("instruction malformed")]
     Malformed,
+    /// A source stack of 0; stacks are numbered from 1.
     #[error("from underflowed")]
     FromUnderflow,
+    /// A destination stack of 0; stacks are numbered from 1.
     #[error("to underflowed")]
     ToUnderflow,
 }
 
+/// Move `quantity` crates from stack `from` to stack `to`.
+///
+/// The input numbers stacks from 1; both are stored 0-based, ready to index.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct Instruction {
+    /// How many crates to move.
     quantity: usize,
+    /// The source stack, 0-based.
     from: usize,
+    /// The destination stack, 0-based.
     to: usize,
 }
 
 impl Instruction {
+    /// How many crates to move.
     pub(super) fn quantity(&self) -> usize {
         self.quantity
     }
 
+    /// The source stack, 0-based.
     pub(super) fn from(&self) -> usize {
         self.from
     }
 
+    /// The destination stack, 0-based.
     pub(super) fn to(&self) -> usize {
         self.to
     }

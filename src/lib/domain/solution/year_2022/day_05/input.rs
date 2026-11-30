@@ -1,3 +1,5 @@
+//! The whole input: the crate drawing, a blank line, then the moves.
+
 use std::str::FromStr;
 
 use thiserror::Error;
@@ -5,8 +7,10 @@ use thiserror::Error;
 use crate::domain::solution::year_2022::day_05::instruction::{Instruction, ParseInstructionError};
 use crate::domain::solution::year_2022::day_05::stacks::{ParseStacksError, Stacks};
 
+/// An input that won't split into a drawing and moves, or whose halves won't parse.
 #[derive(Debug, Error)]
 pub(super) enum ParseInputError {
+    /// No blank line between the drawing and the moves.
     #[error("input malformed")]
     Malformed,
     #[error(transparent)]
@@ -15,17 +19,22 @@ pub(super) enum ParseInputError {
     Instruction(#[from] ParseInstructionError),
 }
 
+/// The starting stacks and the moves to run on them, in order.
 #[derive(Debug, Clone)]
 pub(super) struct Input {
+    /// The stacks before any move.
     stacks: Stacks,
+    /// One per non-blank line after the drawing.
     instructions: Vec<Instruction>,
 }
 
 impl Input {
+    /// The stacks before any move.
     pub(super) fn stacks(&self) -> &Stacks {
         &self.stacks
     }
 
+    /// The moves, in input order.
     pub(super) fn instructions(&self) -> &[Instruction] {
         &self.instructions
     }

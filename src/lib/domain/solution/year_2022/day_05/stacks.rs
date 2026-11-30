@@ -1,3 +1,5 @@
+//! The stacks of crates, and the crane that moves them.
+
 use std::str::FromStr;
 
 use anyhow::{Context, bail};
@@ -5,8 +7,10 @@ use thiserror::Error;
 
 use crate::domain::solution::year_2022::day_05::instruction::Instruction;
 
+/// A drawing with no stacks in it.
 #[derive(Debug, Error, PartialEq)]
 pub(super) enum ParseStacksError {
+    /// The drawing was empty.
     #[error("stacks string was empty")]
     Empty,
 }
@@ -23,15 +27,20 @@ pub(super) enum ParseStacksError {
  1   2   3   4   5   6   7   8   9
 */
 
+/// How a crane carries the crates in one move.
 #[derive(Debug, Clone, Copy)]
 pub(super) enum Crane {
+    /// The puzzle's 9000 model: one crate per trip, so the moved crates land reversed.
     OneAtATime,
+    /// The puzzle's 9001 model: every crate in one trip, so they keep their order.
     AllAtOnce,
 }
 
+/// Each stack's crates, bottom first, so the top crate is last.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Stacks(Vec<Vec<char>>);
 
+/// Characters per stack in the drawing: `[X]` plus the space after it.
 const COLUMN_WIDTH: usize = 4;
 
 impl FromStr for Stacks {
@@ -62,6 +71,12 @@ impl FromStr for Stacks {
 }
 
 impl Stacks {
+    /// Runs one move with `crane`.
+    ///
+    /// # Errors
+    ///
+    /// Either stack doesn't exist, or `from` holds fewer crates than the move
+    /// takes. A failed move leaves every stack unchanged.
     pub(super) fn move_crates(
         &mut self,
         instruction: Instruction,
@@ -88,6 +103,7 @@ impl Stacks {
         Ok(())
     }
 
+    /// The top crate of each stack, left to right, skipping empty stacks.
     pub(super) fn top_crates(&self) -> String {
         self.0.iter().filter_map(|s| s.last()).collect()
     }
