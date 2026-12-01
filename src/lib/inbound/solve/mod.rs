@@ -27,58 +27,106 @@ type Solver = fn(Validation<'_>, &str, &Day) -> anyhow::Result<Solved>;
 /// downloading and `--submit` counts first. One line per day, and the only
 /// list of what has been solved.
 fn solver_for(year: i32, day: i32) -> Option<Solver> {
-    Some(match (year, day) {
-        (2015, 1) => solve::run_day::<year_2015::day_01::Puzzle>,
-        (2015, 2) => solve::run_day::<year_2015::day_02::Puzzle>,
-        (2015, 3) => solve::run_day::<year_2015::day_03::Puzzle>,
-        (2015, 4) => solve::run_day::<year_2015::day_04::Puzzle>,
-        (2015, 5) => solve::run_day::<year_2015::day_05::Puzzle>,
-        (2016, 1) => solve::run_day::<year_2016::day_01::Puzzle>,
-        (2016, 2) => solve::run_day::<year_2016::day_02::Puzzle>,
-        (2016, 3) => solve::run_day::<year_2016::day_03::Puzzle>,
-        (2016, 4) => solve::run_day::<year_2016::day_04::Puzzle>,
-        (2016, 5) => solve::run_day::<year_2016::day_05::Puzzle>,
-        (2017, 1) => solve::run_day::<year_2017::day_01::Puzzle>,
-        (2017, 2) => solve::run_day::<year_2017::day_02::Puzzle>,
-        (2017, 3) => solve::run_day::<year_2017::day_03::Puzzle>,
-        (2017, 4) => solve::run_day::<year_2017::day_04::Puzzle>,
-        (2017, 5) => solve::run_day::<year_2017::day_05::Puzzle>,
-        (2018, 1) => solve::run_day::<year_2018::day_01::Puzzle>,
-        (2018, 2) => solve::run_day::<year_2018::day_02::Puzzle>,
-        (2018, 3) => solve::run_day::<year_2018::day_03::Puzzle>,
-        (2018, 4) => solve::run_day::<year_2018::day_04::Puzzle>,
-        (2019, 1) => solve::run_day::<year_2019::day_01::Puzzle>,
-        (2019, 3) => solve::run_day::<year_2019::day_03::Puzzle>,
-        (2020, 1) => solve::run_day::<year_2020::day_01::Puzzle>,
-        (2020, 2) => solve::run_day::<year_2020::day_02::Puzzle>,
-        (2020, 3) => solve::run_day::<year_2020::day_03::Puzzle>,
-        (2020, 4) => solve::run_day::<year_2020::day_04::Puzzle>,
-        (2020, 5) => solve::run_day::<year_2020::day_05::Puzzle>,
-        (2021, 1) => solve::run_day::<year_2021::day_01::Puzzle>,
-        (2021, 2) => solve::run_day::<year_2021::day_02::Puzzle>,
-        (2021, 3) => solve::run_day::<year_2021::day_03::Puzzle>,
-        (2021, 4) => solve::run_day::<year_2021::day_04::Puzzle>,
-        (2021, 5) => solve::run_day::<year_2021::day_05::Puzzle>,
-        (2022, 1) => solve::run_day::<year_2022::day_01::Puzzle>,
-        (2022, 2) => solve::run_day::<year_2022::day_02::Puzzle>,
-        (2022, 3) => solve::run_day::<year_2022::day_03::Puzzle>,
-        (2022, 4) => solve::run_day::<year_2022::day_04::Puzzle>,
-        (2022, 5) => solve::run_day::<year_2022::day_05::Puzzle>,
-        (2022, 6) => solve::run_day::<year_2022::day_06::Puzzle>,
-        (2023, 1) => solve::run_day::<year_2023::day_01::Puzzle>,
-        (2023, 2) => solve::run_day::<year_2023::day_02::Puzzle>,
-        (2023, 3) => solve::run_day::<year_2023::day_03::Puzzle>,
-        (2023, 4) => solve::run_day::<year_2023::day_04::Puzzle>,
-        (2023, 5) => solve::run_day::<year_2023::day_05::Puzzle>,
-        (2024, 1) => solve::run_day::<year_2024::day_01::Puzzle>,
-        (2024, 2) => solve::run_day::<year_2024::day_02::Puzzle>,
-        (2024, 3) => solve::run_day::<year_2024::day_03::Puzzle>,
-        (2024, 4) => solve::run_day::<year_2024::day_04::Puzzle>,
-        (2024, 5) => solve::run_day::<year_2024::day_05::Puzzle>,
-        (2024, 6) => solve::run_day::<year_2024::day_06::Puzzle>,
-        (2025, 1) => solve::run_day::<year_2025::day_01::Puzzle>,
-        (2025, 2) => solve::run_day::<year_2025::day_02::Puzzle>,
-        (2026, 1) => solve::run_day::<year_2026::day_01::Puzzle>,
+    Some(match year {
+        2015 => match day {
+            1 => solve::run_day::<year_2015::day_01::Puzzle>,
+            2 => solve::run_day::<year_2015::day_02::Puzzle>,
+            3 => solve::run_day::<year_2015::day_03::Puzzle>,
+            4 => solve::run_day::<year_2015::day_04::Puzzle>,
+            5 => solve::run_day::<year_2015::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2016 => match day {
+            1 => solve::run_day::<year_2016::day_01::Puzzle>,
+            2 => solve::run_day::<year_2016::day_02::Puzzle>,
+            3 => solve::run_day::<year_2016::day_03::Puzzle>,
+            4 => solve::run_day::<year_2016::day_04::Puzzle>,
+            5 => solve::run_day::<year_2016::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2017 => match day {
+            1 => solve::run_day::<year_2017::day_01::Puzzle>,
+            2 => solve::run_day::<year_2017::day_02::Puzzle>,
+            3 => solve::run_day::<year_2017::day_03::Puzzle>,
+            4 => solve::run_day::<year_2017::day_04::Puzzle>,
+            5 => solve::run_day::<year_2017::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2018 => match day {
+            1 => solve::run_day::<year_2018::day_01::Puzzle>,
+            2 => solve::run_day::<year_2018::day_02::Puzzle>,
+            3 => solve::run_day::<year_2018::day_03::Puzzle>,
+            4 => solve::run_day::<year_2018::day_04::Puzzle>,
+            _ => return None,
+        },
+
+        2019 => match day {
+            1 => solve::run_day::<year_2019::day_01::Puzzle>,
+            3 => solve::run_day::<year_2019::day_03::Puzzle>,
+            _ => return None,
+        },
+
+        2020 => match day {
+            1 => solve::run_day::<year_2020::day_01::Puzzle>,
+            2 => solve::run_day::<year_2020::day_02::Puzzle>,
+            3 => solve::run_day::<year_2020::day_03::Puzzle>,
+            4 => solve::run_day::<year_2020::day_04::Puzzle>,
+            5 => solve::run_day::<year_2020::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2021 => match day {
+            1 => solve::run_day::<year_2021::day_01::Puzzle>,
+            2 => solve::run_day::<year_2021::day_02::Puzzle>,
+            3 => solve::run_day::<year_2021::day_03::Puzzle>,
+            4 => solve::run_day::<year_2021::day_04::Puzzle>,
+            5 => solve::run_day::<year_2021::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2022 => match day {
+            1 => solve::run_day::<year_2022::day_01::Puzzle>,
+            2 => solve::run_day::<year_2022::day_02::Puzzle>,
+            3 => solve::run_day::<year_2022::day_03::Puzzle>,
+            4 => solve::run_day::<year_2022::day_04::Puzzle>,
+            5 => solve::run_day::<year_2022::day_05::Puzzle>,
+            6 => solve::run_day::<year_2022::day_06::Puzzle>,
+            _ => return None,
+        },
+
+        2023 => match day {
+            1 => solve::run_day::<year_2023::day_01::Puzzle>,
+            2 => solve::run_day::<year_2023::day_02::Puzzle>,
+            3 => solve::run_day::<year_2023::day_03::Puzzle>,
+            4 => solve::run_day::<year_2023::day_04::Puzzle>,
+            5 => solve::run_day::<year_2023::day_05::Puzzle>,
+            _ => return None,
+        },
+
+        2024 => match day {
+            1 => solve::run_day::<year_2024::day_01::Puzzle>,
+            2 => solve::run_day::<year_2024::day_02::Puzzle>,
+            3 => solve::run_day::<year_2024::day_03::Puzzle>,
+            4 => solve::run_day::<year_2024::day_04::Puzzle>,
+            5 => solve::run_day::<year_2024::day_05::Puzzle>,
+            6 => solve::run_day::<year_2024::day_06::Puzzle>,
+            _ => return None,
+        },
+
+        2025 => match day {
+            1 => solve::run_day::<year_2025::day_01::Puzzle>,
+            2 => solve::run_day::<year_2025::day_02::Puzzle>,
+            _ => return None,
+        },
+
+        2026 => match day {
+            1 => solve::run_day::<year_2026::day_01::Puzzle>,
+            _ => return None,
+        },
+
         _ => return None,
     })
 }
