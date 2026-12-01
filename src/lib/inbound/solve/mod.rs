@@ -9,7 +9,7 @@ use crate::domain::solution::aoc_verdict::AocVerdict;
 use crate::domain::solution::totals::Totals;
 use crate::domain::solution::{
     Solved, year_2015, year_2016, year_2017, year_2018, year_2019, year_2020, year_2021, year_2022,
-    year_2023, year_2024, year_2025,
+    year_2023, year_2024, year_2025, year_2026,
 };
 use crate::inbound::input;
 use crate::inbound::solve::args::SolveArgs;
@@ -78,6 +78,7 @@ fn solver_for(year: i32, day: i32) -> Option<Solver> {
         (2024, 6) => solve::run_day::<year_2024::day_06::Puzzle>,
         (2025, 1) => solve::run_day::<year_2025::day_01::Puzzle>,
         (2025, 2) => solve::run_day::<year_2025::day_02::Puzzle>,
+        (2026, 1) => solve::run_day::<year_2026::day_01::Puzzle>,
         _ => return None,
     })
 }

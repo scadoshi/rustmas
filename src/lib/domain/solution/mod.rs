@@ -31,6 +31,8 @@ pub mod year_2023;
 pub mod year_2024;
 /// Solutions to the 2025 event, one module per day.
 pub mod year_2025;
+/// Solutions to the 2026 event, one module per day.
+pub mod year_2026;
 /// A year to copy when starting a new one. Compiled but never dispatched, so a
 /// copy starts from something that builds.
 pub mod year_template;
