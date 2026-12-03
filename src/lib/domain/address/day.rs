@@ -184,15 +184,12 @@ mod tests {
     }
 
     /// A day-only filter skips years that never had that day rather than
-    /// erroring, since 2025 stopped at twelve.
+    /// erroring, since events from 2025 on stop at twelve.
     #[test]
     fn matching_skips_years_without_that_day() {
         let days: Vec<_> = Day::matching(filter(None, Some(25))).collect();
-        assert!(days.iter().all(|day| day.year() != 2025));
-        assert_eq!(
-            days.len(),
-            usize::try_from(Year::latest() - FIRST_YEAR).unwrap()
-        );
+        assert!(days.iter().all(|day| day.year() < 2025));
+        assert_eq!(days.len(), usize::try_from(2025 - FIRST_YEAR).unwrap());
     }
 
     #[test]
