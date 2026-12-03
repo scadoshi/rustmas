@@ -14,7 +14,10 @@ pub(crate) struct Puzzle {
 
 impl Puzzle {
     fn leaderboard(&self) -> &LeaderBoard {
-        #[expect(clippy::unwrap_used, reason = "")]
+        #[expect(
+            clippy::unwrap_used,
+            reason = "every input line is a three-digit number"
+        )]
         self.leaderboard
             .get_or_init(|| LeaderBoard::from(self.input.lines().map(|l| l.parse().unwrap())))
     }
